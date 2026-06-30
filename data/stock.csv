@@ -1,0 +1,6 @@
+item_id,description,qty_available,category,unit
+MAT-01,Ácido Sulfúrico,1200,RM,kg
+MAT-02,Sosa Cáustica,800,RM,kg
+MAT-03,Agua Destilada,5000,RM,l
+PROD-01,Detergente Industrial,0,FG,l
+PROD-02,Limpiador Concentrado,0,FG,l

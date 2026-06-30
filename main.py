@@ -6,7 +6,7 @@ Asignatura: Fundamentos de Programación - UTAMED
 """
 
 from state import init_system
-
+from inventory import import_stock, show_stock
 
 def mostrar_menu() -> None:
     """
@@ -48,10 +48,17 @@ def main() -> None:
                 print("\n✅ Sistema inicializado correctamente.")
 
             case "2":
-                print("\n🚧 Función en desarrollo...")
+                if state is None:
+                    print("\n❌ Primero debe inicializar el sistema.")
+                else:
+                    ruta = input("\nRuta del archivo CSV: ")
+                    import_stock(state, ruta)
 
             case "3":
-                print("\n🚧 Función en desarrollo...")
+                if state is None:
+                    print("\n❌ Primero debe inicializar el sistema.")
+                else:
+                    show_stock(state)
 
             case "4":
                 print("\n🚧 Función en desarrollo...")
