@@ -38,18 +38,53 @@ def new_order(state: dict, product_id: str, quantity: float) -> None:
 
     print(f"\n✅ Orden {order_id} creada correctamente.")
 
+
 def advance_order(state: dict, order_id: str) -> None:
     """
-    Cambia una orden al siguiente estado.
-    """
-    print(f"\n🚧 Avanzando orden: {order_id}")
+    Inicia una orden de producción pendiente.
 
+    Args:
+        state (dict): Diccionario maestro.
+        order_id (str): Identificador de la orden.
+    """
+
+    if order_id not in state["orders"]:
+        print("\n❌ La orden no existe.")
+        return
+
+    order = state["orders"][order_id]
+
+    if order["status"] != "PENDING":
+        print("\n❌ Solo se pueden iniciar órdenes pendientes.")
+        return
+
+    order["status"] = "IN_PROGRESS"
+
+    print(f"\n✅ Orden {order_id} iniciada correctamente.")
+   
 
 def close_order(state: dict, order_id: str) -> None:
     """
-    Cierra una orden.
+    Cierra una orden de producción.
+
+    Args:
+        state (dict): Diccionario maestro.
+        order_id (str): Identificador de la orden.
     """
-    print(f"\n🚧 Cerrando orden: {order_id}")
+
+    if order_id not in state["orders"]:
+        print("\n❌ La orden no existe.")
+        return
+
+    order = state["orders"][order_id]
+
+    if order["status"] != "IN_PROGRESS":
+        print("\n❌ Solo se pueden cerrar órdenes en producción.")
+        return
+
+    order["status"] = "COMPLETED"
+
+    print(f"\n✅ Orden {order_id} cerrada correctamente.")
 
 def show_orders(state: dict) -> None:
     """
