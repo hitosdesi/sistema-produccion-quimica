@@ -71,7 +71,7 @@ def main() -> None:
                     print("\n❌ Primero debe inicializar el sistema.")
                 else:
                     producto = input("Producto: ")
-                    cantidad = pedir_float("Cantidad: "))
+                    cantidad = pedir_float("Cantidad: ")
                     new_order(state, producto, cantidad)
 
             case "6":
@@ -92,7 +92,10 @@ def main() -> None:
                     close_order(state, orden)
 
             case "9":
-                print("\n🚧 Función en desarrollo...")
+               if state is None:
+                   print("\n❌ Primero debe inicializar el sistema.")
+               else:
+                   show_orders(state)
 
             case "10":
                 print("\n🚧 Función en desarrollo...")

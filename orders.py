@@ -51,9 +51,32 @@ def close_order(state: dict, order_id: str) -> None:
     """
     print(f"\n🚧 Cerrando orden: {order_id}")
 
-
 def show_orders(state: dict) -> None:
     """
-    Muestra las órdenes existentes.
+    Muestra todas las órdenes de producción.
+
+    Args:
+        state (dict): Diccionario maestro.
     """
-    print("\n🚧 Mostrar órdenes en desarrollo.")
+
+    print("\n" + "=" * 60)
+    print("📋 ÓRDENES DE PRODUCCIÓN")
+    print("=" * 60)
+
+    if not state["orders"]:
+        print("No existen órdenes registradas.")
+        return
+
+    print(f"{'ID':<10} {'PRODUCTO':<12} {'CANTIDAD':>10} {'ESTADO':>15}")
+    print("-" * 60)
+
+    for order_id, order in state["orders"].items():
+
+        print(
+            f"{order_id:<10}"
+            f"{order['product_id']:<12}"
+            f"{order['quantity']:>10.2f}"
+            f"{order['status']:>15}"
+        )
+
+    print("-" * 60)
