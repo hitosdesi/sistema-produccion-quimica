@@ -4,10 +4,12 @@ Aplicación CLI para la gestión de una línea de producción química.
 Autor: Desiderio Hitos
 Asignatura: Fundamentos de Programación - UTAMED
 """
-from utils import pedir_float
+
 from inventory import import_stock, show_stock
 from orders import import_orders, new_order, advance_order, close_order, show_orders
+from production import consume_material, lot_summary
 from state import init_system
+from utils import pedir_float
 
 
 def mostrar_menu() -> None:
@@ -25,8 +27,9 @@ def mostrar_menu() -> None:
     print("6. Iniciar orden")
     print("7. Consumir materia prima")
     print("8. Cerrar orden")
-    print("9. Resumen de lotes")
-    print("10. Historial de movimientos")
+    print("9. Mostrar órdenes")
+    print("10. Resumen de lotes")
+    print("11. Historial de movimientos")
     print("0. Salir")
     print("=" * 50)
 
@@ -82,7 +85,13 @@ def main() -> None:
                     advance_order(state, orden)
 
             case "7":
-                print("\n🚧 Función en desarrollo...")
+                if state is None:
+                    print("\n❌ Primero debe inicializar el sistema.")
+                else:
+                    orden = input("ID Orden: ")
+                    material = input("ID Material: ")
+                    cantidad = pedir_float("Cantidad: ")
+                    consume_material(state, orden, material, cantidad)
 
             case "8":
                 if state is None:
@@ -92,12 +101,19 @@ def main() -> None:
                     close_order(state, orden)
 
             case "9":
-               if state is None:
-                   print("\n❌ Primero debe inicializar el sistema.")
-               else:
-                   show_orders(state)
+                if state is None:
+                    print("\n❌ Primero debe inicializar el sistema.")
+                else:
+                    show_orders(state)
 
             case "10":
+                if state is None:
+                    print("\n❌ Primero debe inicializar el sistema.")
+                else:
+                    orden = input("ID Orden: ")
+                    lot_summary(state, orden)
+
+            case "11":
                 print("\n🚧 Función en desarrollo...")
 
             case "0":
