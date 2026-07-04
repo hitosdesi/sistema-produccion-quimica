@@ -64,17 +64,20 @@ def import_stock(state: dict, file_path: str) -> None:
                     "unit": unit
                 }
 
+
                 state["inventory"][item_id] = qty_available
 
                 mov_id = _generar_mov_id(state)
+                
                 movement = (
                     mov_id,
                     item_id,
                     qty_available,
-                    "IN",
+                    "IN",  
                     _timestamp(),
-                    "in-stock"
+                    "in-stock"  
                 )
+
                 state["movements"].append(movement)
 
         print("✅ Inventario importado correctamente.")
