@@ -46,15 +46,15 @@ def import_orders(state: dict, file_path: str) -> None:
             qty = float(order_data["qty"])
 
             if product_id not in state["items"]:
-                print(f"❌ Producto no encontrado: {product_id}")
+                print(f" Producto no encontrado: {product_id}")
                 continue
 
             if state["items"][product_id]["category"] != "FG":
-                print(f"❌ El producto {product_id} no es producto final FG.")
+                print(f" El producto {product_id} no es producto final FG.")
                 continue
 
             if qty <= 0:
-                print(f"❌ Cantidad no válida en {order_id}.")
+                print(f" Cantidad no válida en {order_id}.")
                 continue
 
             state["orders"][order_id] = {
@@ -65,19 +65,19 @@ def import_orders(state: dict, file_path: str) -> None:
                 "end_ts": None
             }
 
-            print(f"✅ Orden {order_id} importada correctamente.")
+            print(f" Orden {order_id} importada correctamente.")
 
     except FileNotFoundError:
-        print("❌ No existe el archivo JSON.")
+        print(" No existe el archivo JSON.")
 
     except json.JSONDecodeError:
-        print("❌ El archivo JSON no tiene un formato válido.")
+        print(" El archivo JSON no tiene un formato válido.")
 
     except KeyError as error:
-        print(f"❌ Falta una clave obligatoria en el JSON: {error}")
+        print(f" Falta una clave obligatoria en el JSON: {error}")
 
     except ValueError:
-        print("❌ Alguna cantidad del JSON no es numérica.")
+        print(" Alguna cantidad del JSON no es numérica.")
 
 
 def new_order(state: dict, product_id: str, quantity: float) -> None:
@@ -94,7 +94,7 @@ def new_order(state: dict, product_id: str, quantity: float) -> None:
         "end_ts": None
     }
 
-    print(f"\n✅ Orden {order_id} creada correctamente.")
+    print(f"\n Orden {order_id} creada correctamente.")
 
 
 def advance_order(state: dict, order_id: str) -> None:
@@ -106,19 +106,19 @@ def advance_order(state: dict, order_id: str) -> None:
         order_id (str): Identificador de la orden.
     """
     if order_id not in state["orders"]:
-        print("\n❌ La orden no existe.")
+        print("\n La orden no existe.")
         return
 
     order = state["orders"][order_id]
 
     if order["status"] != "PENDING":
-        print("\n❌ Solo se pueden iniciar órdenes pendientes.")
+        print("\n Solo se pueden iniciar órdenes pendientes.")
         return
 
     order["status"] = "IN_PROGRESS"
     order["start_ts"] = _timestamp()
 
-    print(f"\n✅ Orden {order_id} iniciada correctamente.")
+    print(f"\n Orden {order_id} iniciada correctamente.")
 
 
 def close_order(state: dict, order_id: str) -> None:
@@ -130,13 +130,13 @@ def close_order(state: dict, order_id: str) -> None:
         order_id (str): Identificador de la orden.
     """
     if order_id not in state["orders"]:
-        print("\n❌ La orden no existe.")
+        print("\n La orden no existe.")
         return
 
     order = state["orders"][order_id]
 
     if order["status"] != "IN_PROGRESS":
-        print("\n❌ Solo se pueden cerrar órdenes en producción.")
+        print("\n Solo se pueden cerrar órdenes en producción.")
         return
 
     total_consumido = 0.0
@@ -146,7 +146,7 @@ def close_order(state: dict, order_id: str) -> None:
             total_consumido += lot["qty_used"]
 
     if total_consumido < order["qty"]:
-        print("\n❌ No se puede cerrar la orden.")
+        print("\n No se puede cerrar la orden.")
         print(f"Consumo registrado: {total_consumido:.2f}")
         print(f"Cantidad planificada: {order['qty']:.2f}")
         return
@@ -174,8 +174,8 @@ def close_order(state: dict, order_id: str) -> None:
     order["status"] = "COMPLETED"
     order["end_ts"] = _timestamp()
 
-    print(f"\n✅ Orden {order_id} cerrada correctamente.")
-    print(f"✅ Producto final ingresado en inventario: {product_id} +{order['qty']:.2f}")
+    print(f"\n Orden {order_id} cerrada correctamente.")
+    print(f" Producto final ingresado en inventario: {product_id} +{order['qty']:.2f}")
 
 
 def show_orders(state: dict) -> None:
@@ -186,7 +186,7 @@ def show_orders(state: dict) -> None:
         state (dict): Diccionario maestro.
     """
     print("\n" + "=" * 60)
-    print("📋 ÓRDENES DE PRODUCCIÓN")
+    print(" ÓRDENES DE PRODUCCIÓN")
     print("=" * 60)
 
     if not state["orders"]:

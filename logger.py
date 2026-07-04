@@ -39,3 +39,26 @@ def show_movements(state: dict) -> None:
         )
 
     print("-" * 75)
+
+def export_operations_log(state: dict, file_path: str = "operations.log") -> None:
+    """
+    Exporta el historial de movimientos a un archivo de texto tabulado.
+
+    Args:
+        state (dict): Diccionario maestro.
+        file_path (str): Nombre del archivo de salida.
+    """
+    with open(file_path, "w", encoding="utf-8") as log_file:
+        log_file.write("ID\tITEM\tCANTIDAD\tDIRECCION\tTIMESTAMP\tREFERENCIA\n")
+
+        for mov in state["movements"]:
+            mov_id, item_id, qty, direction, ts, ref = mov
+
+            log_file.write(
+                f"{mov_id}\t"
+                f"{item_id}\t"
+                f"{qty:.2f}\t"
+                f"{direction}\t"
+                f"{ts}\t"
+                f"{ref}\n"
+            )
