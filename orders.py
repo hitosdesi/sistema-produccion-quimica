@@ -1,7 +1,7 @@
 """
 Módulo de gestión de órdenes de producción.
 """
-
+import json
 from datetime import datetime, timezone
 
 
@@ -31,9 +31,53 @@ def _generate_order_id(state: dict) -> str:
 def import_orders(state: dict, file_path: str) -> None:
     """
     Importa órdenes desde un archivo JSON.
+
+    Args:
+        state (dict): Diccionario maestro.
+        file_path (str): Ruta del archivo JSON.
     """
-    print(f"\n📂 Importando órdenes desde: {file_path}")
-    print("🚧 Función import_orders en desarrollo.")
+    try:
+        with open(file_path, encoding="utf-8") as json_file:
+            data = json.load(json_file)
+
+        for order_data in data["orders"]:
+            order_id = order_data["order_id"].strip()
+            product_id = order_data["product_id"].strip()
+            qty = float(order_data["qty"])
+
+            if product_id not in state["items"]:
+                print(f"❌ Producto no encontrado: {product_id}")
+                continue
+
+            if state["items"][product_id]["category"] != "FG":
+                print(f"❌ El producto {product_id} no es producto final FG.")
+                continue
+
+            if qty <= 0:
+                print(f"❌ Cantidad no válida en {order_id}.")
+                continue
+
+            state["orders"][order_id] = {
+                "product_id": product_id,
+                "qty": qty,
+                "status": "PENDING",
+                "start_ts": None,
+                "end_ts": None
+            }
+
+            print(f"✅ Orden {order_id} importada correctamente.")
+
+    except FileNotFoundError:
+        print("❌ No existe el archivo JSON.")
+
+    except json.JSONDecodeError:
+        print("❌ El archivo JSON no tiene un formato válido.")
+
+    except KeyError as error:
+        print(f"❌ Falta una clave obligatoria en el JSON: {error}")
+
+    except ValueError:
+        print("❌ Alguna cantidad del JSON no es numérica.")
 
 
 def new_order(state: dict, product_id: str, quantity: float) -> None:

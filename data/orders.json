@@ -1,0 +1,14 @@
+{
+  "orders": [
+    {
+      "order_id": "OP-2025-001",
+      "product_id": "PROD-01",
+      "qty": 250
+    },
+    {
+      "order_id": "OP-2025-002",
+      "product_id": "PROD-02",
+      "qty": 100
+    }
+  ]
+}
