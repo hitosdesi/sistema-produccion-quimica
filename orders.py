@@ -123,7 +123,7 @@ def advance_order(state: dict, order_id: str) -> None:
 
 def close_order(state: dict, order_id: str) -> None:
     """
-    Cierra una orden de producción.
+    Cierra una orden de producción si cumple las condiciones de consumo.
 
     Args:
         state (dict): Diccionario maestro.
@@ -139,10 +139,43 @@ def close_order(state: dict, order_id: str) -> None:
         print("\n❌ Solo se pueden cerrar órdenes en producción.")
         return
 
+    total_consumido = 0.0
+
+    for lot in state["lots"]:
+        if lot["order_id"] == order_id:
+            total_consumido += lot["qty_used"]
+
+    if total_consumido < order["qty"]:
+        print("\n❌ No se puede cerrar la orden.")
+        print(f"Consumo registrado: {total_consumido:.2f}")
+        print(f"Cantidad planificada: {order['qty']:.2f}")
+        return
+
+    product_id = order["product_id"]
+
+    if product_id not in state["inventory"]:
+        state["inventory"][product_id] = 0.0
+
+    state["inventory"][product_id] += order["qty"]
+
+    mov_id = f"MOV-{len(state['movements']) + 1:03d}"
+
+    movement = (
+        mov_id,
+        product_id,
+        order["qty"],
+        "IN",
+        _timestamp(),
+        f"close-order-{order_id}"
+    )
+
+    state["movements"].append(movement)
+
     order["status"] = "COMPLETED"
     order["end_ts"] = _timestamp()
 
     print(f"\n✅ Orden {order_id} cerrada correctamente.")
+    print(f"✅ Producto final ingresado en inventario: {product_id} +{order['qty']:.2f}")
 
 
 def show_orders(state: dict) -> None:
