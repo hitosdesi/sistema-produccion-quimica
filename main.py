@@ -4,7 +4,7 @@ Aplicación CLI para la gestión de una línea de producción química.
 Autor: Desiderio Hitos
 Asignatura: Fundamentos de Programación - UTAMED
 """
-
+from logger import show_movements
 from inventory import import_stock, show_stock
 from orders import import_orders, new_order, advance_order, close_order, show_orders
 from production import consume_material, lot_summary
@@ -114,8 +114,10 @@ def main() -> None:
                     lot_summary(state, orden)
 
             case "11":
-                print("\n🚧 Función en desarrollo...")
-
+                if state is None:
+                    print("\n❌ Primero debe inicializar el sistema.")
+                else:
+                    show_movements(state)
             case "0":
                 print("\n👋 Cerrando aplicación...")
                 break
