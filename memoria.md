@@ -72,3 +72,68 @@ Entre ellas destacan:
 - `movements`: registra todas las entradas y salidas de materiales y productos.
 
 El uso de un único diccionario facilita compartir la información entre los distintos módulos sin necesidad de utilizar variables globales, simplificando el diseño de la aplicación.
+
+
+# 5. Flujo de funcionamiento
+
+El funcionamiento general de la aplicación sigue la secuencia habitual de un proceso de fabricación industrial.
+
+En primer lugar, el usuario inicializa el sistema e importa el inventario desde un archivo CSV. Posteriormente puede importar órdenes de producción desde un archivo JSON o crear nuevas órdenes manualmente desde la aplicación.
+
+Cuando una orden pasa al estado de producción, es posible registrar el consumo de materias primas. Cada consumo reduce automáticamente el inventario disponible, genera un lote de fabricación y registra un movimiento de salida para mantener la trazabilidad del proceso.
+
+Finalmente, al cerrar la orden de producción, el sistema incrementa el stock del producto terminado, registra un nuevo movimiento de entrada y permite exportar el historial completo de operaciones a un archivo denominado `operations.log`.
+
+
+# 6. Validaciones implementadas
+
+Durante el desarrollo se implementaron diferentes mecanismos de validación para aumentar la robustez de la aplicación.
+
+Entre las validaciones realizadas destacan:
+
+- Verificación de existencia de archivos CSV y JSON.
+- Comprobación de categorías válidas de materiales.
+- Control de cantidades negativas.
+- Validación de datos numéricos introducidos por el usuario.
+- Comprobación de existencia de órdenes de producción.
+- Control del cambio correcto entre estados de las órdenes.
+- Validación del stock disponible antes de consumir materias primas.
+
+
+# 7. Decisiones de diseño
+
+Durante el desarrollo del proyecto se tomaron diversas decisiones con el objetivo de conseguir un código claro, modular y fácilmente mantenible.
+
+La aplicación se ha dividido en varios módulos independientes, asignando una única responsabilidad a cada uno de ellos. De esta forma, el mantenimiento y la ampliación del sistema resultan más sencillos.
+
+Toda la información de la aplicación se almacena en un único diccionario maestro (`state`), evitando el uso de variables globales y facilitando el intercambio de información entre módulos.
+
+Además, todas las operaciones importantes generan un registro de movimientos, permitiendo mantener la trazabilidad de los materiales y productos fabricados.
+
+Finalmente, el desarrollo se ha realizado utilizando Git como sistema de control de versiones, realizando commits pequeños y descriptivos para registrar la evolución del proyecto.
+
+
+# 8. Mejoras futuras
+
+Aunque el proyecto cumple los requisitos solicitados, existen diversas mejoras que podrían implementarse en futuras versiones.
+
+Entre ellas destacan:
+
+- Almacenamiento persistente mediante una base de datos SQLite.
+- Interfaz gráfica de usuario (GUI).
+- Gestión de usuarios y permisos.
+- Generación automática de informes en formato PDF.
+- Exportación del inventario y las órdenes a formatos CSV y Excel.
+- Sistema de autenticación.
+- Gestión de múltiples líneas de producción.
+- Incorporación de indicadores de producción y estadísticas.
+
+# 9. Conclusiones
+
+Durante el desarrollo de este proyecto se han aplicado los principales conceptos estudiados en la asignatura de Fundamentos de Programación.
+
+La aplicación desarrollada permite gestionar de forma completa un proceso básico de producción química, incluyendo inventario, órdenes de fabricación, consumo de materias primas, trazabilidad de lotes e historial de movimientos.
+
+Además del desarrollo funcional, el proyecto se ha organizado siguiendo una arquitectura modular, utilizando documentación mediante Docstrings y control de versiones con Git.
+
+Este trabajo ha permitido reforzar conocimientos sobre estructuras de datos, organización del código, validación de información y desarrollo incremental de aplicaciones en Python.
