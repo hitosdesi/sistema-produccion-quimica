@@ -20,8 +20,8 @@ def show_movements(state: dict) -> None:
         f"{'ID':<10}"
         f"{'ITEM':<10}"
         f"{'CANT':>10}"
-        f"{'TIPO':>8}"
-        f"{'REFERENCIA':>20}"
+        f"{'TIPO':>8} "
+        f"{'REFERENCIA':>25}"
     )
 
     print("-" * 75)
@@ -35,7 +35,7 @@ def show_movements(state: dict) -> None:
             f"{item:<10}"
             f"{qty:>10.2f}"
             f"{tipo:>8}"
-            f"{ref:>20}"
+            f"{ref:>25}"
         )
 
     print("-" * 75)

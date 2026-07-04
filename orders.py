@@ -194,14 +194,14 @@ def show_orders(state: dict) -> None:
         return
 
     print(
-        f"{'ID':<10} {'PRODUCTO':<12} {'CANTIDAD':>10} "
+        f"{'ID':<15} {'PRODUCTO':<12} {'CANTIDAD':>10} "
         f"{'ESTADO':>15} {'INICIO':>22} {'FIN':>22}"
     )
     print("-" * 95)
 
     for order_id, order in state["orders"].items():
         print(
-            f"{order_id:<10}"
+            f"{order_id:<15}"
             f"{order['product_id']:<12}"
             f"{order['qty']:>10.2f}"
             f"{order['status']:>15}"
