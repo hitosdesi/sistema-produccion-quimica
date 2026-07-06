@@ -17,7 +17,7 @@ def mostrar_menu() -> None:
     Muestra el menú principal de la aplicación.
     """
     print("\n" + "=" * 50)
-    print("🏭 SISTEMA DE GESTIÓN DE PRODUCCIÓN QUÍMICA")
+    print("  SISTEMA DE GESTIÓN DE PRODUCCIÓN QUÍMICA")
     print("=" * 50)
     print("1. Inicializar sistema")
     print("2. Importar inventario (CSV)")
@@ -47,31 +47,31 @@ def main() -> None:
         match opcion:
             case "1":
                 state = init_system()
-                print("\n✅ Sistema inicializado correctamente.")
+                print("\n Sistema inicializado correctamente.")
 
             case "2":
                 if state is None:
-                    print("\n❌ Primero debe inicializar el sistema.")
+                    print("\n Primero debe inicializar el sistema.")
                 else:
                     ruta = input("\nRuta del archivo CSV: ")
                     import_stock(state, ruta)
 
             case "3":
                 if state is None:
-                    print("\n❌ Primero debe inicializar el sistema.")
+                    print("\n Primero debe inicializar el sistema.")
                 else:
                     show_stock(state)
 
             case "4":
                 if state is None:
-                    print("\n❌ Primero debe inicializar el sistema.")
+                    print("\n Primero debe inicializar el sistema.")
                 else:
                     ruta = input("\nRuta del archivo JSON: ")
                     import_orders(state, ruta)
 
             case "5":
                 if state is None:
-                    print("\n❌ Primero debe inicializar el sistema.")
+                    print("\n Primero debe inicializar el sistema.")
                 else:
                     producto = input("Producto: ")
                     cantidad = pedir_float("Cantidad: ")
@@ -79,14 +79,14 @@ def main() -> None:
 
             case "6":
                 if state is None:
-                    print("\n❌ Primero debe inicializar el sistema.")
+                    print("\n Primero debe inicializar el sistema.")
                 else:
                     orden = input("ID Orden: ")
                     advance_order(state, orden)
 
             case "7":
                 if state is None:
-                    print("\n❌ Primero debe inicializar el sistema.")
+                    print("\n Primero debe inicializar el sistema.")
                 else:
                     orden = input("ID Orden: ")
                     material = input("ID Material: ")
@@ -95,39 +95,39 @@ def main() -> None:
 
             case "8":
                 if state is None:
-                    print("\n❌ Primero debe inicializar el sistema.")
+                    print("\n Primero debe inicializar el sistema.")
                 else:
                     orden = input("ID Orden: ")
                     close_order(state, orden)
 
             case "9":
                 if state is None:
-                    print("\n❌ Primero debe inicializar el sistema.")
+                    print("\n Primero debe inicializar el sistema.")
                 else:
                     show_orders(state)
 
             case "10":
                 if state is None:
-                    print("\n❌ Primero debe inicializar el sistema.")
+                    print("\n Primero debe inicializar el sistema.")
                 else:
                     orden = input("ID Orden: ")
                     lot_summary(state, orden)
 
             case "11":
                 if state is None:
-                    print("\n❌ Primero debe inicializar el sistema.")
+                    print("\n Primero debe inicializar el sistema.")
                 else:
                     show_movements(state)
             case "0":
                 if state is not None:
                     export_operations_log(state)
-                    print("\n✅ Historial exportado a operations.log")
+                    print("\n Historial exportado a operations.log")
 
-                print("\n👋 Cerrando aplicación...")
+                print("\n Cerrando aplicación...")
                 break
 
             case _:
-                print("\n❌ Opción no válida.")
+                print("\n Opción no válida.")
 
 
 if __name__ == "__main__":

@@ -17,10 +17,10 @@ def pedir_float(mensaje: str) -> float:
             numero = float(valor)
 
             if numero <= 0:
-                print("❌ La cantidad debe ser mayor que cero.")
+                print(" La cantidad debe ser mayor que cero.")
                 continue
 
             return numero
 
         except ValueError:
-            print("❌ Introduzca un número válido.")
+            print(" Introduzca un número válido.")

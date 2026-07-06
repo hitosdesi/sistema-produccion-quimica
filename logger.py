@@ -9,7 +9,7 @@ def show_movements(state: dict) -> None:
     """
 
     print("\n" + "=" * 75)
-    print("📜 HISTORIAL DE MOVIMIENTOS")
+    print("  HISTORIAL DE MOVIMIENTOS")
     print("=" * 75)
 
     if not state["movements"]:

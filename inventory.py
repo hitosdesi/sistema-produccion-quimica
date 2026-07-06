@@ -37,7 +37,7 @@ def import_stock(state: dict, file_path: str) -> None:
         state (dict): Diccionario maestro.
         file_path (str): Ruta del archivo CSV.
     """
-    print(f"\n📂 Importando inventario desde: {file_path}")
+    print(f"\n Importando inventario desde: {file_path}")
 
     try:
         with open(file_path, encoding="utf-8") as csv_file:
@@ -51,11 +51,11 @@ def import_stock(state: dict, file_path: str) -> None:
                 unit = fila["unit"].strip()
 
                 if category not in ("RM", "FG"):
-                    print(f"❌ Categoría no válida en {item_id}: {category}")
+                    print(f" Categoría no válida en {item_id}: {category}")
                     continue
 
                 if qty_available < 0:
-                    print(f"❌ Stock negativo no permitido en {item_id}.")
+                    print(f" Stock negativo no permitido en {item_id}.")
                     continue
 
                 state["items"][item_id] = {
@@ -80,16 +80,16 @@ def import_stock(state: dict, file_path: str) -> None:
 
                 state["movements"].append(movement)
 
-        print("✅ Inventario importado correctamente.")
+        print(" Inventario importado correctamente.")
 
     except FileNotFoundError:
-        print("❌ No existe ese archivo.")
+        print(" No existe ese archivo.")
 
     except ValueError:
-        print("❌ Error: alguna cantidad del CSV no es numérica.")
+        print(" Error: alguna cantidad del CSV no es numérica.")
 
     except KeyError as error:
-        print(f"❌ Error: falta una columna obligatoria en el CSV: {error}")
+        print(f" Error: falta una columna obligatoria en el CSV: {error}")
 
 
 def show_stock(state: dict) -> None:
@@ -99,7 +99,7 @@ def show_stock(state: dict) -> None:
     Args:
         state (dict): Diccionario maestro.
     """
-    print("\n📦 INVENTARIO ACTUAL")
+    print("\n INVENTARIO ACTUAL")
     print("-" * 70)
 
     if not state["inventory"]:
