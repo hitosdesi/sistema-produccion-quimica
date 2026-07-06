@@ -210,3 +210,4 @@ def show_orders(state: dict) -> None:
         )
 
     print("-" * 95)
+

@@ -52,31 +52,31 @@ def consume_material(state: dict, order_id: str, item_id: str, quantity: float) 
         quantity (float): Cantidad a consumir.
     """
     if order_id not in state["orders"]:
-        print("\n❌ La orden no existe.")
+        print("\n La orden no existe.")
         return
 
     order = state["orders"][order_id]
 
     if order["status"] != "IN_PROGRESS":
-        print("\n❌ La orden debe estar IN_PROGRESS para consumir material.")
+        print("\n La orden debe estar IN_PROGRESS para consumir material.")
         return
 
     if item_id not in state["items"]:
-        print("\n❌ El material no existe en el catálogo.")
+        print("\n El material no existe en el catálogo.")
         return
 
     item = state["items"][item_id]
 
     if item["category"] != "RM":
-        print("\n❌ Solo se pueden consumir materias primas (RM).")
+        print("\n Solo se pueden consumir materias primas (RM).")
         return
 
     if item_id not in state["inventory"]:
-        print("\n❌ El material no existe en inventario.")
+        print("\n El material no existe en inventario.")
         return
 
     if state["inventory"][item_id] < quantity:
-        print("\n❌ Stock insuficiente. Operación cancelada.")
+        print("\n Stock insuficiente. Operación cancelada.")
         return
 
     state["inventory"][item_id] -= quantity
@@ -100,7 +100,7 @@ def consume_material(state: dict, order_id: str, item_id: str, quantity: float) 
     )
     state["movements"].append(movement)
 
-    print(f"\n✅ Consumo registrado correctamente. Lote generado: {lot_id}")
+    print(f"\n Consumo registrado correctamente. Lote generado: {lot_id}")
 
 
 def lot_summary(state: dict, order_id: str) -> None:
@@ -111,7 +111,7 @@ def lot_summary(state: dict, order_id: str) -> None:
         state (dict): Diccionario maestro.
         order_id (str): Identificador de la orden.
     """
-    print("\n📦 RESUMEN DE LOTES")
+    print("\n RESUMEN DE LOTES")
     print("-" * 70)
 
     encontrados = False
